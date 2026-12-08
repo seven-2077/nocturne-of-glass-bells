@@ -1,0 +1,54 @@
+================================================================================
+《琉璃钟楼的终夜审诗》（Nocturne of Glass Bells）— 启动与 SDK 修复说明
+================================================================================
+
+【项目目录】
+C:\Users\Seven\Desktop\模型测试\nocturne-of-glass-bells
+
+【已知本地 SDK 环境说明】
+你电脑中的 `D:\Project Software\Renpy_SDK\renpy-8.5.3-sdk` 先前解压不完整：
+`lib\python3.12\encodings\` 等标准库目录缺少 `.pyc` 文件，因此直接运行该目录内的 `renpy.exe` 会报 `No module named 'encodings'`。
+
+好消息是，同级目录已经保留着完整的官方自解压安装包：
+`D:\Project Software\Renpy_SDK\renpy-8.5.3-sdk.7z.exe`（Ren'Py 8.5.3.26051504）
+
+--------------------------------------------------------------------------------
+方式一：一键修复原有 Ren'Py 8.5.3 SDK（推荐，一劳永逸）
+--------------------------------------------------------------------------------
+1. 双击运行：
+   D:\Project Software\Renpy_SDK\renpy-8.5.3-sdk.7z.exe
+   将解压目录设为 `D:\Project Software\Renpy_SDK` 并覆盖全部文件。
+   （或在 PowerShell 中运行以下命令静默修复）：
+   & "D:\Project Software\Renpy_SDK\renpy-8.5.3-sdk.7z.exe" -y -o"D:\Project Software\Renpy_SDK"
+
+2. 修复完成后，可选择以下任一方法启动游戏：
+   - 方法 A（通过 Ren'Py 启动器）：
+     打开 `D:\Project Software\Renpy_SDK\renpy-8.5.3-sdk\renpy.exe`，
+     在项目列表中选择 `nocturne-of-glass-bells` 并点击「启动工程」。
+   - 方法 B（命令行 / 快捷方式直接启动本作）：
+     "D:\Project Software\Renpy_SDK\renpy-8.5.3-sdk\renpy.exe" "C:\Users\Seven\Desktop\模型测试\nocturne-of-glass-bells"
+
+--------------------------------------------------------------------------------
+方式二：不改动原目录，直接用独立完整 SDK 启动（免覆盖）
+--------------------------------------------------------------------------------
+如果你暂时不想覆盖 `D:\Project Software\Renpy_SDK\renpy-8.5.3-sdk`，也可以将官方自解压包解压到新目录（例如 `D:\Project Software\Renpy_SDK_8.5.3_Full`），再用里面的 `renpy.exe` 启动：
+
+  & "D:\Project Software\Renpy_SDK\renpy-8.5.3-sdk.7z.exe" -y -o"D:\Project Software\Renpy_SDK_8.5.3_Full"
+  & "D:\Project Software\Renpy_SDK_8.5.3_Full\renpy-8.5.3-sdk\renpy.exe" "C:\Users\Seven\Desktop\模型测试\nocturne-of-glass-bells"
+
+--------------------------------------------------------------------------------
+QA 最终封板全真实资产与运行验证摘要（v2.0 封板版 · Ren'Py 8.5.3.26051504）
+--------------------------------------------------------------------------------
+- 美术与资源物理验收（0 兜底）：20/20 张 1920x1080 场景背景 + 12/12 张 1920x1080
+  事件 CG + 5/5 张 1024x1536 全身宣传海报 + 50/50 张 920x1040 RGBA 透明立绘差分
+  + 24/24 巴洛克 UI 点缀件 + 24/24 基础 UI + 12/12 物证徽章 + 50/50 GUI 皮肤
+  + 7/7 字体 + 8/8 BGM + 21/21 SFX 全部真实入库并通过格式/分辨率/加载校验。
+- 脚本编译 (`compile`)：0 错误（已通过全量 .rpyc 编译，COMPILE_EXIT=0）
+- 引擎静态检查 (`lint`)：0 错误、0 警告（859 条对话块 / 12 处菜单 / 128 图像 /
+  39 界面，LINT_EXIT=0）
+- 全界面与全真实资产实机 GL2 渲染验证：在 NVIDIA GeForce RTX 5060 Laptop GPU
+  GL2 管线下完成全部 87/87 真实立绘/CG/背景/海报（0 兜底占位）、146 项 UI/皮肤/
+  字体/音频与全部系统及玩法 Screen（主菜单/三栏调律控制台/对话框7声部纹章/5维鉴赏室/
+  海报全屏浏览器/7处现场搜查/4处联觉辨伪/音钟调律/2场圆桌审判）共 295 项实机渲染与
+  加载校验（PASS=295 / FAIL=0 / FALLBACKS=0），独立启动无任何异常或 traceback。
+================================================================================

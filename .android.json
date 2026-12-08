@@ -1,0 +1,23 @@
+{
+    "expansion": false,
+    "google_play_key": null,
+    "google_play_salt": null,
+    "heap_size": "3",
+    "icon_name": "琉璃钟楼",
+    "include_pil": false,
+    "include_sqlite": false,
+    "layout": null,
+    "name": "琉璃钟楼的终夜审诗",
+    "numeric_version": 20600,
+    "orientation": "sensorLandscape",
+    "package": "com.stcecilia.nocturneofglassbells",
+    "permissions": [
+        "VIBRATE"
+    ],
+    "source": false,
+    "store": "none",
+    "update_always": true,
+    "update_icons": true,
+    "update_keystores": false,
+    "version": "2.6.0"
+}

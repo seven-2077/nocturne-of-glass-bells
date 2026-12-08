@@ -1,0 +1,35 @@
+# Ren'Py compiled & runtime caches
+*.rpyc
+*.rpymc
+*.rpyb
+*.pyo
+*.pyc
+__pycache__/
+game/cache/
+game/saves/
+tmp/
+.android/
+log.txt
+traceback.txt
+errors.txt
+
+# Raw intermediate production caches & oversized build outputs
+raw_renders/
+raw_bgm_import/
+*.raw.wav
+*.tmp*
+*.bak
+*.apk
+*.aab
+bin/
+dist/
+
+# Signing keys & secrets (NEVER commit!)
+*.keystore
+*.jks
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
